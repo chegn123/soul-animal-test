@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>测一测｜你的灵魂是什么小动物人格</title>
+<meta name="description" content="36 道德日常小题，测出你的本命小动物人格。没有标准答案，凭本能选就好。">
+<style>
+:root{
+  --cream:#fdf8f3; --cream-2:#f8f1ea;
+  --card:#ffffff;
+  --ink:#4a4038; --ink-2:#7a6f66; --ink-3:#a89d93;
+  --line:#efe6dc;
+  --sage:#a8bfa3; --sage-deep:#7f9c7a;
+  --rose:#e9b7a8; --butter:#f0d8a8; --sky:#aec8d4;
+  --shadow:0 18px 50px -28px rgba(96,74,56,.45);
+  --r-lg:26px; --r-md:16px; --r-sm:12px;
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100dvh; background:var(--cream); color:var(--ink);
+  font-family:var(--font); font-size:16px; line-height:1.75;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+h1,h2,h3,p,ul,li{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+
+/* 背景柔光块 */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:
+  radial-gradient(120% 80% at 50% 0%,#fffaf5 0%,#fdf8f3 55%,#f7f0e9 100%)}
+.bg i{position:absolute;display:block;border-radius:50%;filter:blur(46px);opacity:.5}
+.bg i:nth-child(1){width:340px;height:340px;background:var(--rose);left:-120px;top:-80px}
+.bg i:nth-child(2){width:300px;height:300px;background:var(--sage);right:-110px;top:22%}
+.bg i:nth-child(3){width:260px;height:260px;background:var(--butter);left:-80px;bottom:6%}
+.bg i:nth-child(4){width:240px;height:240px;background:var(--sky);right:-90px;bottom:-60px;opacity:.4}
+
+.app{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:0 20px calc(40px + env(safe-area-inset-bottom))}
+
+/* 屏幕切换 */
+.screen{display:none;padding-top:max(28px,env(safe-area-inset-top))}
+.screen.active{display:block;animation:screenIn .5s cubic-bezier(.22,.61,.36,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ============ 首页 ============ */
+.intro{text-align:center}
+.intro-inner{width:100%;padding-top:clamp(28px,8vh,80px)}
+.intro .zoo{display:flex;justify-content:center;gap:10px;margin-bottom:28px;font-size:26px}
+.intro .zoo span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  background:#fff;box-shadow:0 6px 18px -12px rgba(96,74,56,.6);animation:float 5s ease-in-out infinite}
+.intro .zoo span:nth-child(2){animation-delay:.5s}
+.intro .zoo span:nth-child(3){animation-delay:1s}
+.intro .zoo span:nth-child(4){animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--sage-deep);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;margin-bottom:18px}
+.intro h1{font-size:clamp(27px,6.4vw,38px);line-height:1.35;font-weight:600;letter-spacing:.01em}
+.intro h1 em{font-style:normal;position:relative;white-space:nowrap}
+.intro h1 em::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:8px;
+  background:rgba(233,183,168,.45);border-radius:4px;z-index:-1}
+.intro .sub{margin:18px auto 0;max-width:26em;color:var(--ink-2);font-size:15.5px}
+.intro .meta{display:flex;justify-content:center;gap:18px;margin-top:22px;font-size:13px;color:var(--ink-3)}
+.intro .meta b{color:var(--ink);font-weight:600}
+
+.btn-main{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  min-height:56px;margin-top:32px;border-radius:999px;background:var(--sage-deep);color:#fff;
+  font-size:17px;font-weight:500;letter-spacing:.04em;
+  box-shadow:0 14px 30px -16px rgba(127,156,122,.9);transition:transform .18s,box-shadow .18s,background .18s}
+.btn-main:hover{background:#74916f;box-shadow:0 18px 36px -16px rgba(127,156,122,.95)}
+.btn-main:active{transform:scale(.975)}
+.intro .tip{margin-top:16px;font-size:12.5px;color:var(--ink-3)}
+.intro .foot{margin-top:38px;font-size:12px;color:var(--ink-3);opacity:.85}
+
+/* ============ 答题页 ============ */
+.quiz-top{position:sticky;top:0;z-index:5;padding:12px 0 10px;background:linear-gradient(180deg,var(--cream) 70%,rgba(253,248,243,0))}
+.progress{height:8px;border-radius:999px;background:#efe7de;overflow:hidden}
+.progress i{display:block;height:100%;width:2.7%;border-radius:999px;
+  background:linear-gradient(90deg,var(--sage),#c7b6d8 60%,var(--rose));
+  transition:width .45s cubic-bezier(.22,.61,.36,1)}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;
+  font-size:12.5px;color:var(--ink-3);letter-spacing:.04em}
+.quiz-meta b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+.q-card{margin-top:14px;background:var(--card);border-radius:var(--r-lg);padding:26px 22px 20px;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9)}
+.q-card.anim{animation:qIn .42s cubic-bezier(.22,.61,.36,1) both}
+@keyframes qIn{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+.q-no{font-size:12px;letter-spacing:.2em;color:var(--rose);font-weight:600}
+.q-text{margin-top:10px;font-size:clamp(19px,4.6vw,22px);line-height:1.55;font-weight:600;letter-spacing:.01em}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+  padding:14px 16px;border-radius:var(--r-md);background:#fdfaf7;border:1.5px solid #f1e9e0;
+  font-size:15.5px;line-height:1.6;color:var(--ink);
+  transition:transform .16s ease,background .16s,border-color .16s,box-shadow .16s}
+.opt:hover{background:#fff;border-color:#e4d8cc;transform:translateY(-1px)}
+.opt:active{transform:scale(.985)}
+.opt .dot{flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:1px;
+  border-radius:50%;background:#fff;border:1.5px solid #e8ded3;font-size:11px;color:var(--ink-3);
+  transition:background .16s,border-color .16s,color .16s,transform .16s}
+.opt.sel{background:#f2f7f0;border-color:var(--sage);box-shadow:0 8px 20px -16px rgba(127,156,122,.9)}
+.opt.sel .dot{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff;transform:scale(1.06)}
+.opt.sel .dot::after{content:"✓";font-size:12px}
+.opt.sel .dot span{display:none}
+
+.q-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:0 4px}
+.btn-back{font-size:13.5px;color:var(--ink-3);padding:8px 12px;border-radius:999px;transition:background .18s,color .18s}
+.btn-back:hover{background:#f3ece5;color:var(--ink-2)}
+.btn-back[disabled]{opacity:0;pointer-events:none}
+.q-hint{font-size:12px;color:var(--ink-3)}
+
+/* ============ 结果页 ============ */
+.result-head{text-align:center;padding-top:8px}
+.avatar{position:relative;width:132px;height:132px;margin:6px auto 0;border-radius:50%;
+  display:grid;place-items:center;font-size:58px;line-height:1;
+  background:var(--tint,linear-gradient(160deg,#fbe9d0,#f0d8a8));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 20px 40px -24px rgba(96,74,56,.6);
+  animation:pop .7s cubic-bezier(.2,.9,.3,1.3) both}
+.avatar::after{content:"";position:absolute;inset:-9px;border-radius:50%;
+  border:1px dashed rgba(120,100,80,.22);animation:spin 26s linear infinite}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.result-head .label{margin-top:20px;font-size:12px;letter-spacing:.2em;color:var(--ink-3)}
+.result-head h1{margin-top:8px;font-size:clamp(26px,6vw,34px);font-weight:600;letter-spacing:.01em}
+.result-head .type{margin-top:6px;font-size:13px;color:var(--ink-3);letter-spacing:.1em}
+.slogan{margin:20px auto 0;max-width:24em;font-size:16px;color:var(--ink-2);line-height:1.8}
+.slogan::before{content:"「";color:var(--rose)}
+.slogan::after{content:"」";color:var(--rose)}
+
+.panel{margin-top:26px;background:var(--card);border-radius:var(--r-lg);padding:22px;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9)}
+.panel h2{font-size:14px;letter-spacing:.14em;color:var(--ink-3);font-weight:600}
+.panel h2 + *{margin-top:14px}
+.panel p{font-size:15.5px;color:var(--ink-2);line-height:1.85}
+.panel p + p{margin-top:10px}
+
+.axes{display:grid;gap:14px;margin-top:18px}
+.axis .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-3);margin-bottom:6px}
+.axis .row b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.track{height:7px;border-radius:999px;background:#f1eae1;overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:var(--sage);
+  width:0;transition:width .9s cubic-bezier(.22,.61,.36,1)}
+
+.traits{list-style:none;padding:0;display:grid;gap:10px}
+.traits li{position:relative;padding-left:26px;font-size:15px;color:var(--ink-2);line-height:1.7}
+.traits li::before{content:"";position:absolute;left:6px;top:11px;width:7px;height:7px;border-radius:50%;
+  background:var(--rose);opacity:.8}
+
+.actions{display:grid;gap:10px;margin-top:26px}
+.btn-ghost{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
+  border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:15.5px;
+  transition:transform .16s,background .16s,border-color .16s}
+.btn-ghost:hover{background:#fdfaf7;border-color:#e4d8cc}
+.btn-ghost:active{transform:scale(.985)}
+.btn-sub{font-size:12.5px;color:var(--ink-3);text-align:center;margin-top:14px}
+
+.zoo-all{margin-top:26px;background:#fff;border-radius:var(--r-lg);border:1px solid var(--line);overflow:hidden}
+.zoo-all summary{list-style:none;cursor:pointer;padding:16px 20px;font-size:14px;color:var(--ink-2);
+  display:flex;justify-content:space-between;align-items:center}
+.zoo-all summary::-webkit-details-marker{display:none}
+.zoo-all summary::after{content:"＋";color:var(--ink-3);font-size:14px}
+.zoo-all[open] summary::after{content:"－"}
+.zoo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:0 14px 16px}
+.zoo-grid span{display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:10px;
+  font-size:12.5px;color:var(--ink-2);background:#fcf9f6;border:1px solid transparent}
+.zoo-grid span.now{background:#f2f7f0;border-color:var(--sage);color:var(--ink)}
+
+/* 提示条 */
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:30;
+  padding:11px 20px;border-radius:999px;background:rgba(74,64,56,.94);color:#fff;font-size:13.5px;
+  opacity:0;pointer-events:none;transition:opacity .28s,transform .28s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 聚焦可见 */
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--sage-deep);outline-offset:3px;border-radius:8px}
+.screen h1:focus,.screen h2:focus{outline:none}
+
+/* 手机适配 */
+@media (max-width:420px){
+  .app{padding:0 14px calc(32px + env(safe-area-inset-bottom))}
+  .q-card{padding:22px 16px 16px;border-radius:22px}
+  .panel{padding:18px 16px}
+  .opt{font-size:15px;padding:13px 14px}
+  .intro .zoo span{width:42px;height:42px;font-size:23px}
+  .q-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<main class="app">
+
+  <!-- 首页 -->
+  <section class="screen active intro" id="screen-intro">
+   <div class="intro-inner">
+    <div class="zoo" aria-hidden="true"><span>🦦</span><span>🦌</span><span>🦉</span><span>🦔</span></div>
+    <span class="kicker">SOUL ANIMAL TEST</span>
+    <h1>测一测｜你的灵魂<br>是什么<em>小动物人格</em></h1>
+    <p class="sub">36 个再平常不过的日常瞬间。没有标准答案，也别想太多——凭第一反应选，答案会自己浮出来。</p>
+    <div class="meta"><span><b>36</b> 题</span><span>约 <b>3</b> 分钟</span><span><b>16</b> 种人格</span></div>
+    <button class="btn-main" id="btn-start">开始测测看</button>
+    <p class="tip">选完自动出结果 · 可反复重测</p>
+    <p class="foot">结果是趣味解读，不是心理诊断，开心就好。</p>
+   </div>
+  </section>
+
+  <!-- 答题 -->
+  <section class="screen" id="screen-quiz" aria-live="polite">
+    <div class="quiz-top">
+      <div class="progress"><i id="bar"></i></div>
+      <div class="quiz-meta">
+        <span><b id="q-now">1</b> / 36</span>
+        <span id="q-tip">凭第一感觉选</span>
+      </div>
+    </div>
+    <div class="q-card" id="q-card">
+      <p class="q-no" id="q-no">Q1</p>
+      <h2 class="q-text" id="q-text"></h2>
+      <div class="opts" id="q-opts"></div>
+      <div class="q-foot">
+        <button class="btn-back" id="btn-back" disabled>← 上一题</button>
+        <span class="q-hint">按 1-4 键也能选</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结果 -->
+  <section class="screen" id="screen-result">
+    <div class="result-head">
+      <div class="avatar" id="r-avatar"></div>
+      <p class="label">你的本命小动物人格</p>
+      <h1 id="r-name"></h1>
+      <p class="type" id="r-type"></p>
+      <p class="slogan" id="r-slogan"></p>
+    </div>
+
+    <div class="panel">
+      <h2>你的四维能量</h2>
+      <div class="axes" id="r-axes"></div>
+    </div>
+
+    <div class="panel">
+      <h2>为什么是你</h2>
+      <div id="r-why"></div>
+    </div>
+
+    <div class="panel">
+      <h2>隐藏小特质 &amp; 彩蛋</h2>
+      <ul class="traits" id="r-traits"></ul>
+    </div>
+
+    <div class="actions">
+      <button class="btn-ghost" id="btn-copy">复制我的结果，发给朋友</button>
+      <button class="btn-ghost" id="btn-again">重新测试</button>
+    </div>
+    <p class="btn-sub">发给朋友问一句「你是什么小动物？」看看有几种答案</p>
+
+    <details class="zoo-all">
+      <summary>看看还有哪些小动物（16 种）</summary>
+      <div class="zoo-grid" id="r-zoo"></div>
+    </details>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- 题库：每题 4 个选项，两两对应同一维度的两端 ---------- */
+const Q = [
+  // 社交电量 E / I
+  {q:"周五晚上，群里突然冒出一句「今晚有人吗」", o:[["秒回：算我一个，去哪都行","E"],["先看谁来，热闹就去","E"],["回个表情包，然后继续装忙","I"],["已经在被窝里了，改天吧","I"]]},
+  {q:"便利店结账，店员多跟你聊了两句", o:[["顺着聊起来，还被他推荐了关东煮","E"],["笑着接两句，气氛挺舒服","E"],["礼貌点头，心里默念快点","I"],["低头扫码，全程「嗯嗯」","I"]]},
+  {q:"一整天完全没人找你，你会", o:[["上午就开始想约谁吃饭","E"],["下午必须出门走走","E"],["正好，把想看的剧一次补完","I"],["一天不够，还想再来一天","I"]]},
+  {q:"电梯里遇到只见过一次的同事", o:[["主动开口：今天也加班啊","E"],["笑着点头，很自然地聊两句","E"],["盯着楼层数字，等它快点到","I"],["掏出手机，假装在处理消息","I"]]},
+  {q:"聚会上突然被要求自我介绍一下", o:[["快速说完，赶紧把话筒递出去","I"],["心里一紧，小声说完就坐下","I"],["接过话头，顺便讲了个小段子","E"],["简单说两句，气氛就热起来了","E"]]},
+  {q:"理想中的周末是", o:[["一个人去看一场展","I"],["在家做顿饭，谁也别来","I"],["约上三五个人逛市集","E"],["跟朋友唱到嗓子发哑","E"]]},
+  {q:"手机响了，是个陌生号码", o:[["直接接：喂，哪位","E"],["接起来，顺便跟对方聊两句","E"],["让它响完，再发消息问是谁","I"],["先看是不是快递，再决定接不接","I"]]},
+  {q:"刚到一个新环境的第一天", o:[["先观察一下谁比较好相处","I"],["安静坐着，等别人来找我","I"],["先找个人问附近哪吃饭","E"],["在群里主动打个招呼","E"]]},
+  {q:"心情不太好的时候，你通常", o:[["找朋友说一遍，说完就轻了","E"],["约人出去走走，转移一下","E"],["自己消化，睡一觉就好","I"],["一个人散步，慢慢想通","I"]]},
+
+  // 脑内频道 N / S
+  {q:"路边有一朵形状很奇怪的云", o:[["拍下来，越看越像一只趴着的猫","N"],["站那儿给它编了个小故事","N"],["看一眼，继续赶路","S"],["只关心会不会下雨","S"]]},
+  {q:"选餐厅的时候，你更看", o:[["评分和人均，稳妥一点","S"],["常去那家，不会踩雷","S"],["菜单上有没有没吃过的东西","N"],["店名和装修对不对味","N"]]},
+  {q:"看完一部电影，你通常会", o:[["翻解析，想弄懂那些隐喻","N"],["陷在氛围里，久久出不来","N"],["回味剧情合不合理","S"],["看完就睡，不太琢磨","S"]]},
+  {q:"收到一份没写说明的礼物", o:[["先看是什么、实不实用","S"],["直接问在哪买的、多少钱","S"],["先猜对方想表达什么","N"],["脑补出一整段故事","N"]]},
+  {q:"走在每天都要走的那条路上", o:[["经常走神，想些不着边的事","N"],["会突然想起很久以前的某个人","N"],["注意到哪家店又换了招牌","S"],["脑子里在排明天的时间表","S"]]},
+  {q:"别人问「最近怎么样」", o:[["挑两件具体的事讲讲","S"],["说「挺好的，就那样」","S"],["想说点说不清的感受","N"],["脑子里先闪过一堆画面","N"]]},
+  {q:"学一个新东西，你的第一步是", o:[["先想它能玩出什么花样","N"],["想弄懂它背后的道理","N"],["照着做一遍，先出个结果","S"],["按步骤来，一步一步","S"]]},
+  {q:"布置自己的房间", o:[["先量尺寸，缺什么买什么","S"],["实用就行，能放东西就好","S"],["想弄成一个有故事的空间","N"],["先定一个主题或氛围","N"]]},
+  {q:"发呆的时候，你脑子里在放", o:[["一些还没发生过的场景","N"],["如果当初选另一条路会怎样","N"],["晚饭吃什么","S"],["今天谁说了句什么话","S"]]},
+
+  // 决策方式 F / T
+  {q:"朋友哭着跟你讲一件糟心事", o:[["先抱一下，别的等下再说","F"],["听着听着，自己眼眶也热了","F"],["帮她把事情的经过理清楚","T"],["先问：你想解决还是想吐槽","T"]]},
+  {q:"群里有人被当众怼了", o:[["先看谁有理，不急着站队","T"],["在心里过一遍双方的逻辑","T"],["心里不舒服，想替他说句话","F"],["先私聊问他：你还好吗","F"]]},
+  {q:"做决定的时候，你更信", o:[["第一感觉对不对","F"],["这件事让我舒不舒服","F"],["把利弊列成清单比较","T"],["问几个懂的人再定","T"]]},
+  {q:"被误会了，你的第一反应", o:[["先把事实摆出来","T"],["觉得解释成本太高，算了","T"],["觉得委屈，想马上说清楚","F"],["难受一整天，反复回想那句话","F"]]},
+  {q:"刷到别人的故事", o:[["很容易代入，情绪跟着走","F"],["会想「如果是我会怎样」","F"],["先看信息来源靠不靠谱","T"],["看完就划走，不太投入","T"]]},
+  {q:"朋友做了一个你不认同的选择", o:[["把风险讲清楚，让他自己判断","T"],["只在他主动问的时候才说","T"],["先支持他，路是他自己的","F"],["忍不住多问两句，怕他吃亏","F"]]},
+  {q:"吵完架之后", o:[["气得睡不着，脑子里全是话","F"],["想先和好，别僵着","F"],["冷静一下，等情绪过去再谈","T"],["把问题一条条列出来谈","T"]]},
+  {q:"给别人挑礼物时", o:[["挑实用的，他用得上","T"],["看预算和口碑，稳一点","T"],["想挑一个他会感动的","F"],["会先想他拆开时的表情","F"]]},
+  {q:"一件事搞砸了", o:[["先难过一会儿，缓一缓","F"],["想找个人说说话","F"],["先复盘是哪一步出了问题","T"],["立刻想补救方案，动手去做","T"]]},
+
+  // 生活节奏 J / P
+  {q:"出去玩之前", o:[["路线和餐厅都提前列好","J"],["票和住处订好，其他随意","J"],["到了再说，走到哪算哪","P"],["只定一个大方向","P"]]},
+  {q:"你的待办清单", o:[["想起来了才做","P"],["基本不做清单","P"],["写在备忘录，做完打勾","J"],["心里有数，按顺序来","J"]]},
+  {q:"出门前十分钟", o:[["早就收拾好，在等时间","J"],["按固定顺序检查一遍再走","J"],["才开始找钥匙和耳机","P"],["边走边决定穿什么","P"]]},
+  {q:"接到一个截止日期很远的任务", o:[["先放着，灵感来了再说","P"],["最后一晚效率最高","P"],["先拆成几步，排好时间","J"],["早点做完，心里才踏实","J"]]},
+  {q:"朋友临时改了计划", o:[["有点烦，但会重新安排","J"],["先确认新计划到底怎么定","J"],["正好，随机一点更有意思","P"],["怎么都行，跟着走","P"]]},
+  {q:"收拾房间", o:[["堆到看不下去才收","P"],["随手一放，找得到就行","P"],["每样东西都有固定位置","J"],["定期整理，整齐才安心","J"]]},
+  {q:"点外卖的时候", o:[["打开收藏夹，按老规矩点","J"],["昨天就想好今天吃什么","J"],["刷半小时，看哪个有食欲","P"],["随便点一个，赌一把","P"]]},
+  {q:"别人问「你以后想做什么」", o:[["走一步看一步","P"],["想做的事太多，先玩着","P"],["有个大致规划，正在推进","J"],["希望三年内完成几件事","J"]]},
+  {q:"临时出了状况，压力一下子上来", o:[["先列一个处理顺序","J"],["按最要紧的先处理","J"],["先缓一下，感觉对了再动","P"],["边做边调整","P"]]}
+];
+
+/* ---------- 16 只小动物：一句 slogan + 走心 + 彩蛋 ---------- */
+const A = {
+  ENFJ:{e:"🦮",n:"金毛系",t:"行走的暖炉",tint:"linear-gradient(160deg,#fbe9d0,#f4d3ae)",
+    slogan:"世界有点冷，我负责把温度带过去。",
+    why:["你有一种本能：进门先看谁落单，吃饭先问谁没动筷。你不太讲大道理，却记得住每个人的口味和情绪。","别人跟你待着会松一口气，因为在你这里，不用假装自己很好。"],
+    traits:["群聊里永远是最后收尾的那个","备忘录存着朋友的生日和忌口","嘴上说累，手已经伸过去帮忙了"],
+    share:"我的灵魂小动物是「金毛系 · 行走的暖炉」，世界有点冷，我负责把温度带过去。你是什么小动物？"},
+  ENFP:{e:"🐿️",n:"松鼠系",t:"灵感囤积症",tint:"linear-gradient(160deg,#f9e6cf,#efc9a3)",
+    slogan:"我的注意力很短，但喜欢你很满。",
+    why:["你的脑内像一间堆满东西的小仓库：突然想学陶艺、突然想去看海、突然想到一句很妙的话。","热情来得快也散得快，但每一次都是真的。你不是三分钟热度，你是三分钟真心。"],
+    traits:["收藏夹里躺着 200 个「以后要做」","能同时开五个话题还都接得上","换了十个爱好，每个都认真过"],
+    share:"我的灵魂小动物是「松鼠系 · 灵感囤积症」，注意力很短但喜欢你很满。你是什么小动物？"},
+  ENTJ:{e:"🦉",n:"猫头鹰系",t:"冷静的总指挥",tint:"linear-gradient(160deg,#e6eae4,#cfd8cd)",
+    slogan:"别慌，我已经想好三步了。",
+    why:["一群人乱成一团的时候，你会先安静三秒，然后说「这样，分三步」。","你不是爱管人，你只是受不了事情没有方向。你看起来不太好接近，其实你把所有人都算进了计划里。"],
+    traits:["习惯在心里给别人排优先级","嘴上说随便，方案早就有了","越乱越冷静，越闲越焦虑"],
+    share:"我的灵魂小动物是「猫头鹰系 · 冷静的总指挥」，别慌，我已经想好三步了。你是什么小动物？"},
+  ENTP:{e:"🦊",n:"狐狸系",t:"边界试探员",tint:"linear-gradient(160deg,#fbe2d3,#f2c6ae)",
+    slogan:"规则是给别人写的，我想看看边界。",
+    why:["你天生对「为什么不能」感兴趣。别人说规矩，你想知道边界在哪；别人说算了，你偏要试试别的解法。","你不是要抬杠，你只是觉得世界不该只有一种答案。"],
+    traits:["能把任何话题聊出三个岔路","刚辩完还能一起吃夜宵","最擅长用玩笑说真话"],
+    share:"我的灵魂小动物是「狐狸系 · 边界试探员」，规则是给别人写的，我想看看边界。你是什么小动物？"},
+  ESFJ:{e:"🐼",n:"熊猫系",t:"人群里的软垫",tint:"linear-gradient(160deg,#eef1f2,#dbe1e4)",
+    slogan:"有我在，谁都不会被落下。",
+    why:["你是那种「谁都能聊两句」的人：新来的同事、楼下保安、拼桌的陌生人，都能被你聊成熟人。","你把关系维护得很好，因为你真的在意别人舒不舒服。"],
+    traits:["记得住每个人的称呼和辈分","聚会前会偷偷确认有没有人落单","最怕气氛僵，愿意先低头"],
+    share:"我的灵魂小动物是「熊猫系 · 人群里的软垫」，有我在，谁都不会被落下。你是什么小动物？"},
+  ESFP:{e:"🦦",n:"水獭系",t:"快乐制造机",tint:"linear-gradient(160deg,#e3eef0,#c6dfe4)",
+    slogan:"人生这么短，先玩了再说。",
+    why:["你的快乐很有感染力：一件小事能笑很久，一个下午能安排出三个节目。","你不喜欢把情绪憋着，开心就外放，难过也要拉个人一起吃点好的。"],
+    traits:["朋友圈更新速度堪比直播","任何场合三分钟熟起来","存钱计划永远输给「就这一次」"],
+    share:"我的灵魂小动物是「水獭系 · 快乐制造机」，人生这么短，先玩了再说。你是什么小动物？"},
+  ESTJ:{e:"🦫",n:"河狸系",t:"稳定的建造者",tint:"linear-gradient(160deg,#f2e7d8,#dfc9b2)",
+    slogan:"说好的事，我会做到。",
+    why:["你不爱说漂亮话，你更愿意把事做完。答应的事一定落地，答应的时间一定到。","别人觉得你较真，其实你只是不想让事情烂尾。"],
+    traits:["文件夹命名整齐到可以当模板","看不惯「差不多就行」","嘴上说麻烦，最后做得最全"],
+    share:"我的灵魂小动物是「河狸系 · 稳定的建造者」，说好的事，我会做到。你是什么小动物？"},
+  ESTP:{e:"🐬",n:"海豚系",t:"先跳下去再说",tint:"linear-gradient(160deg,#dcebf3,#bedbe9)",
+    slogan:"先跳下去，水会接住我。",
+    why:["你的反应速度比思考速度快：想去就订票，想见就出发，遇到问题当场解决。","你不太做长期规划，但你很少真的搞砸，因为你够灵活。"],
+    traits:["临时起意的行程往往最好玩","擅长把尴尬一秒化解","讨厌开会，喜欢边说边做"],
+    share:"我的灵魂小动物是「海豚系 · 先跳下去再说」，先跳下去，水会接住我。你是什么小动物？"},
+  INFJ:{e:"🦢",n:"天鹅系",t:"安静的洞察者",tint:"linear-gradient(160deg,#f1f0f4,#dbdae4)",
+    slogan:"我看得见，只是不说。",
+    why:["你在热闹里总是稍微慢半拍：不是融不进去，是你习惯先看一会儿。","你能看出谁在硬撑、谁在讨好，只是你很少说破。你的温柔是带一点距离的。"],
+    traits:["一眼看穿，但选择不说","聚会后需要一整晚独处回血","对少数人极好，对多数人客气"],
+    share:"我的灵魂小动物是「天鹅系 · 安静的洞察者」，我看得见，只是不说。你是什么小动物？"},
+  INFP:{e:"🦌",n:"小鹿系",t:"敏感的收藏家",tint:"linear-gradient(160deg,#f7ecdd,#e9d4bd)",
+    slogan:"我把世界收在心里，慢慢看。",
+    why:["你对世界的感知比常人多一层：一句歌词、一段光线、别人随口的语气，都能在你心里留很久。","你不擅长争，但你心里有一整套自己的标准。"],
+    traits:["会在深夜重播一段对话","喜欢的东西能喜欢很多年","看起来软，其实很倔"],
+    share:"我的灵魂小动物是「小鹿系 · 敏感的收藏家」，我把世界收在心里慢慢看。你是什么小动物？"},
+  INTJ:{e:"🐈‍⬛",n:"黑猫系",t:"独处的观察员",tint:"linear-gradient(160deg,#e9e7ee,#d2cfdb)",
+    slogan:"不必热闹，我自有分寸。",
+    why:["你不需要很多人懂你，一两个就够。你习惯先在角落把局势看清楚，再决定要不要出现。","别人以为你冷淡，其实你只是不想把力气花在没意义的热闹上。"],
+    traits:["微信常年免打扰","认准的人会默默关注很久","讨厌被打断思路，但不会说"],
+    share:"我的灵魂小动物是「黑猫系 · 独处的观察员」，不必热闹，我自有分寸。你是什么小动物？"},
+  INTP:{e:"🐙",n:"章鱼系",t:"多线程思考者",tint:"linear-gradient(160deg,#f7e4e7,#eac8d0)",
+    slogan:"让我再想一会儿，就一会儿。",
+    why:["你的脑子永远开着八个窗口：一边查资料，一边想晚饭，一边突然对一个冷知识着迷。","你不急着下结论，因为你觉得，应该还有别的可能。"],
+    traits:["收藏了一堆没看完的长文","擅长把简单问题想复杂","被追问「然后呢」会沉默三秒"],
+    share:"我的灵魂小动物是「章鱼系 · 多线程思考者」，让我再想一会儿。你是什么小动物？"},
+  ISFJ:{e:"🐰",n:"兔子系",t:"细心的守护者",tint:"linear-gradient(160deg,#fceef0,#f4d8de)",
+    slogan:"我记性不好，但记得你的事。",
+    why:["你是那种会记得「你上次说胃不好」的人。你不太主动表达，但你把细节都照顾到了。","你安静、可靠，是很多人心里那个「可以放心说」的位置。"],
+    traits:["永远多带一把伞","别人随口说的话你都记得","受了委屈先反省自己"],
+    share:"我的灵魂小动物是「兔子系 · 细心的守护者」，我记性不好但记得你的事。你是什么小动物？"},
+  ISFP:{e:"🐱",n:"布偶猫系",t:"柔软的审美家",tint:"linear-gradient(160deg,#f2eaf1,#e0d2e3)",
+    slogan:"我不争，我只是走开。",
+    why:["你对「好看」和「舒服」有一种天生的直觉：光线、配色、音乐、衣服的触感，你都有自己的偏好。","你不喜欢冲突，遇到不喜欢的人会安静地退开，不吵也不解释。"],
+    traits:["手机里存满「好看但没用」的照片","被温柔对待会瞬间软化","拒绝人的方式是慢慢消失"],
+    share:"我的灵魂小动物是「布偶猫系 · 柔软的审美家」，我不争，我只是走开。你是什么小动物？"},
+  ISTJ:{e:"🐧",n:"企鹅系",t:"一步一个脚印",tint:"linear-gradient(160deg,#e5ecf0,#cad8e1)",
+    slogan:"慢慢来，但一定到。",
+    why:["你是那种会按顺序把事做完的人：不跳步、不取巧、不留尾巴。","你不太喜欢变化，但只要给你时间，你能把任何事做稳。"],
+    traits:["习惯走同一条路回家","答应前会想清楚，答应了就做到","不喜欢惊喜，但会配合别人的惊喜"],
+    share:"我的灵魂小动物是「企鹅系 · 一步一个脚印」，慢慢来，但一定到。你是什么小动物？"},
+  ISTP:{e:"🦔",n:"刺猬系",t:"有边界的动手派",tint:"linear-gradient(160deg,#f3ecdc,#e1d2b9)",
+    slogan:"别靠太近，熟了再说。",
+    why:["你话不多，但你很会「弄」：坏掉的东西、卡住的流程、说不清的麻烦，你上手就解决了。","你对人保持着一点距离，不是冷漠，是先把刺收好需要时间。"],
+    traits:["别人吵架时你在旁边默默修东西","不喜欢被安排，喜欢自己琢磨","熟了以后反差极大"],
+    share:"我的灵魂小动物是「刺猬系 · 有边界的动手派」，别靠太近，熟了再说。你是什么小动物？"}
+};
+
+const AXES = [
+  {a:"E",b:"I",name:"社交电量",la:"社交充电",lb:"独处充电"},
+  {a:"N",b:"S",name:"脑内频道",la:"脑洞频道",lb:"现实频道"},
+  {a:"F",b:"T",name:"决策方式",la:"共情优先",lb:"理性优先"},
+  {a:"J",b:"P",name:"生活节奏",la:"计划节奏",lb:"随性节奏"}
+];
+
+const TOTAL = Q.length;
+const answers = new Array(TOTAL).fill(null);
+let cur = 0;
+
+const $ = s => document.querySelector(s);
+const screens = {intro:$("#screen-intro"), quiz:$("#screen-quiz"), result:$("#screen-result")};
+
+function show(name){
+  Object.entries(screens).forEach(([k,el]) => el.classList.toggle("active", k === name));
+  window.scrollTo({top:0,behavior:"auto"});
+  const h = screens[name].querySelector("h1, h2");
+  if (h) { h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+
+/* ---------- 答题 ---------- */
+function renderQ(){
+  const item = Q[cur];
+  $("#q-no").textContent = "Q" + (cur + 1);
+  $("#q-text").textContent = item.q;
+  $("#q-now").textContent = cur + 1;
+  const done = answers.filter(Boolean).length;
+  $("#bar").style.width = Math.max(2.7, done / TOTAL * 100).toFixed(1) + "%";
+  $("#btn-back").disabled = cur === 0;
+
+  const box = $("#q-opts");
+  box.innerHTML = "";
+  const picked = answers[cur];
+  item.o.forEach(([text, pole], i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt" + (picked === pole && pickedIndex[cur] === i ? " sel" : "");
+    b.innerHTML = '<span class="dot"><span>' + "ABCD"[i] + '</span></span><span>' + text + '</span>';
+    b.style.animation = "qIn .35s " + (i * 55) + "ms cubic-bezier(.22,.61,.36,1) both";
+    b.addEventListener("click", () => pick(i, pole));
+    box.appendChild(b);
+  });
+  const card = $("#q-card");
+  card.classList.remove("anim");
+  void card.offsetWidth;
+  card.classList.add("anim");
+}
+
+const pickedIndex = new Array(TOTAL).fill(-1);
+
+function pick(i, pole){
+  if (locking) return;
+  const opts = [...document.querySelectorAll(".opt")];
+  opts.forEach(el => el.classList.remove("sel"));
+  opts[i].classList.add("sel");
+  answers[cur] = pole;
+  pickedIndex[cur] = i;
+  locking = true;
+  setTimeout(() => {
+    locking = false;
+    if (cur < TOTAL - 1) { cur++; renderQ(); }
+    else { finish(); }
+  }, 260);
+}
+
+let locking = false;
+
+$("#btn-back").addEventListener("click", () => {
+  if (cur > 0) { cur--; renderQ(); }
+});
+
+document.addEventListener("keydown", e => {
+  if (!screens.quiz.classList.contains("active")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= 4) {
+    const item = Q[cur];
+    pick(n - 1, item.o[n - 1][1]);
+  }
+  if (e.key === "Backspace" && cur > 0) { e.preventDefault(); cur--; renderQ(); }
+});
+
+/* ---------- 计分 ---------- */
+function finish(){
+  $("#bar").style.width = "100%";
+  const s = {E:0,I:0,N:0,S:0,F:0,T:0,J:0,P:0};
+  answers.forEach(p => { if (p) s[p]++; });
+  const type = (s.E > s.I ? "E" : "I") + (s.N > s.S ? "N" : "S")
+             + (s.F > s.T ? "F" : "T") + (s.J > s.P ? "J" : "P");
+  const animal = A[type];
+  renderResult(type, animal, s);
+  setTimeout(() => show("result"), 220);
+}
+
+function renderResult(type, a, s){
+  const av = $("#r-avatar");
+  av.textContent = a.e;
+  av.style.setProperty("--tint", a.tint);
+  $("#r-name").textContent = a.n + " · " + a.t;
+  $("#r-type").textContent = "灵魂档案 No." + String(Object.keys(A).indexOf(type) + 1).padStart(2, "0") + " / 16";
+  $("#r-slogan").textContent = a.slogan;
+
+  // 四维能量条
+  const axesBox = $("#r-axes");
+  axesBox.innerHTML = "";
+  AXES.forEach(({a:pa,b:pb,name,la,lb}) => {
+    const win = s[pa] >= s[pb] ? pa : pb;
+    const pct = Math.round(Math.max(s[pa], s[pb]) / 9 * 100);
+    const row = document.createElement("div");
+    row.className = "axis";
+    row.innerHTML =
+      '<div class="row"><span>' + name + '</span><b>' + (win === pa ? la : lb) + ' ' + pct + '%</b></div>' +
+      '<div class="track"><i style="background:' + (win === pa ? "#a8bfa3" : "#d9c3a5") + '"></i></div>';
+    axesBox.appendChild(row);
+    const bar = row.querySelector("i");
+    void bar.offsetWidth;            // 先落一次 0 宽度，再赋值触发过渡
+    bar.style.width = pct + "%";
+  });
+
+  // 走心 + 彩蛋
+  const why = $("#r-why");
+  why.innerHTML = "";
+  a.why.forEach(t => { const p = document.createElement("p"); p.textContent = t; why.appendChild(p); });
+
+  const tr = $("#r-traits");
+  tr.innerHTML = "";
+  a.traits.forEach(t => { const li = document.createElement("li"); li.textContent = t; tr.appendChild(li); });
+
+  // 全部动物
+  const zoo = $("#r-zoo");
+  zoo.innerHTML = "";
+  Object.entries(A).forEach(([k, v]) => {
+    const sp = document.createElement("span");
+    if (k === type) sp.className = "now";
+    sp.textContent = v.e + " " + v.n.replace("系", "");
+    zoo.appendChild(sp);
+  });
+
+  current = a;
+}
+
+let current = null;
+
+/* ---------- 复制 / 重测 ---------- */
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+$("#btn-copy").addEventListener("click", async () => {
+  const text = current.share + "（我测出来是 " + current.n + "）";
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("已复制，去发给朋友吧");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast("已复制，去发给朋友吧"); }
+    catch (err) { toast("复制失败，长按文案手动复制"); }
+    document.body.removeChild(ta);
+  }
+});
+
+function restart(){
+  answers.fill(null);
+  pickedIndex.fill(-1);
+  cur = 0;
+  $("#bar").style.width = "2.7%";
+  renderQ();
+  show("quiz");
+}
+
+$("#btn-start").addEventListener("click", restart);
+$("#btn-again").addEventListener("click", restart);
+</script>
+</body>
+</html>
