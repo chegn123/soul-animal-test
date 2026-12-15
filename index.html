@@ -4,14 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>测一测｜你的灵魂是什么小动物人格</title>
-<meta name="description" content="36 道德日常小题，测出你的本命小动物人格。没有标准答案，凭本能选就好。">
+<meta name="description" content="36 道贴近日常的小题，3 分钟测出你的灵魂小动物人格。没有标准答案，凭第一感觉选就好。">
+<meta name="theme-color" content="#fdf8f3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="测一测｜你的灵魂是什么小动物人格">
+<meta property="og:description" content="36 道日常小题，测出你的本命小动物人格，解锁 16 种灵魂小动物。">
+<meta property="og:url" content="https://chegn123.github.io/soul-animal-test/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%235b7a56'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif'%3E%F0%9F%A6%A6%3C/text%3E%3C/svg%3E">
 <style>
 :root{
   --cream:#fdf8f3; --cream-2:#f8f1ea;
   --card:#ffffff;
-  --ink:#4a4038; --ink-2:#7a6f66; --ink-3:#a89d93;
+  --ink:#4a4038; --ink-2:#7a6f66; --ink-3:#756a61;
   --line:#efe6dc;
-  --sage:#a8bfa3; --sage-deep:#7f9c7a;
+  --sage:#a8bfa3; --sage-deep:#5b7a56;
   --rose:#e9b7a8; --butter:#f0d8a8; --sky:#aec8d4;
   --shadow:0 18px 50px -28px rgba(96,74,56,.45);
   --r-lg:26px; --r-md:16px; --r-sm:12px;
@@ -68,7 +75,7 @@ a{color:inherit}
   min-height:56px;margin-top:32px;border-radius:999px;background:var(--sage-deep);color:#fff;
   font-size:17px;font-weight:500;letter-spacing:.04em;
   box-shadow:0 14px 30px -16px rgba(127,156,122,.9);transition:transform .18s,box-shadow .18s,background .18s}
-.btn-main:hover{background:#74916f;box-shadow:0 18px 36px -16px rgba(127,156,122,.95)}
+.btn-main:hover{background:#4f6d4a;box-shadow:0 18px 36px -16px rgba(127,156,122,.95)}
 .btn-main:active{transform:scale(.975)}
 .intro .tip{margin-top:16px;font-size:12.5px;color:var(--ink-3)}
 .intro .foot{margin-top:38px;font-size:12px;color:var(--ink-3);opacity:.85}
@@ -141,6 +148,8 @@ a{color:inherit}
 .track{height:7px;border-radius:999px;background:#f1eae1;overflow:hidden}
 .track i{display:block;height:100%;border-radius:999px;background:var(--sage);
   width:0;transition:width .9s cubic-bezier(.22,.61,.36,1)}
+.axis .ends{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:11.5px;color:var(--ink-3)}
+.axis .ends .on{color:var(--ink);font-weight:600}
 
 .traits{list-style:none;padding:0;display:grid;gap:10px}
 .traits li{position:relative;padding-left:26px;font-size:15px;color:var(--ink-2);line-height:1.7}
@@ -212,7 +221,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var
   <!-- 答题 -->
   <section class="screen" id="screen-quiz" aria-live="polite">
     <div class="quiz-top">
-      <div class="progress"><i id="bar"></i></div>
+      <div class="progress" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0"><i id="bar"></i></div>
       <div class="quiz-meta">
         <span><b id="q-now">1</b> / 36</span>
         <span id="q-tip">凭第一感觉选</span>
@@ -258,7 +267,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var
       <button class="btn-ghost" id="btn-copy">复制我的结果，发给朋友</button>
       <button class="btn-ghost" id="btn-again">重新测试</button>
     </div>
-    <p class="btn-sub">发给朋友问一句「你是什么小动物？」看看有几种答案</p>
+    <p class="btn-sub">复制结果会自动带上测试链接，发给朋友问一句「你是什么小动物？」</p>
 
     <details class="zoo-all">
       <summary>看看还有哪些小动物（16 种）</summary>
@@ -272,7 +281,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var
 
 <script>
 /* ---------- 题库：每题 4 个选项，两两对应同一维度的两端 ---------- */
-const Q = [
+const RAW_Q = [
   // 社交电量 E / I
   {q:"周五晚上，群里突然冒出一句「今晚有人吗」", o:[["秒回：算我一个，去哪都行","E"],["先看谁来，热闹就去","E"],["回个表情包，然后继续装忙","I"],["已经在被窝里了，改天吧","I"]]},
   {q:"便利店结账，店员多跟你聊了两句", o:[["顺着聊起来，还被他推荐了关东煮","E"],["笑着接两句，气氛挺舒服","E"],["礼貌点头，心里默念快点","I"],["低头扫码，全程「嗯嗯」","I"]]},
@@ -317,6 +326,14 @@ const Q = [
   {q:"别人问「你以后想做什么」", o:[["走一步看一步","P"],["想做的事太多，先玩着","P"],["有个大致规划，正在推进","J"],["希望三年内完成几件事","J"]]},
   {q:"临时出了状况，压力一下子上来", o:[["先列一个处理顺序","J"],["按最要紧的先处理","J"],["先缓一下，感觉对了再动","P"],["边做边调整","P"]]}
 ];
+
+// 把四个维度交错排列，避免题目按维度扎堆、让人一眼看出规律
+const Q = [];
+for (let i = 0; i < 9; i++) {
+  for (let g = 0; g < 4; g++) {
+    if (RAW_Q[g * 9 + i]) Q.push(RAW_Q[g * 9 + i]);
+  }
+}
 
 /* ---------- 16 只小动物：一句 slogan + 走心 + 彩蛋 ---------- */
 const A = {
@@ -410,11 +427,26 @@ const AXES = [
 ];
 
 const TOTAL = Q.length;
+const SHARE_URL = "https://chegn123.github.io/soul-animal-test/";
 const answers = new Array(TOTAL).fill(null);
+const pickedIndex = new Array(TOTAL).fill(-1);
+let optionOrders = [];
 let cur = 0;
 
 const $ = s => document.querySelector(s);
 const screens = {intro:$("#screen-intro"), quiz:$("#screen-quiz"), result:$("#screen-result")};
+
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function buildOptionOrders(){
+  optionOrders = Q.map(item => shuffle(item.o.map((_, i) => i)));
+}
 
 function show(name){
   Object.entries(screens).forEach(([k,el]) => el.classList.toggle("active", k === name));
@@ -431,15 +463,20 @@ function renderQ(){
   $("#q-now").textContent = cur + 1;
   const done = answers.filter(Boolean).length;
   $("#bar").style.width = Math.max(2.7, done / TOTAL * 100).toFixed(1) + "%";
+  if ($("#bar").parentElement) $("#bar").parentElement.setAttribute("aria-valuenow", done);
   $("#btn-back").disabled = cur === 0;
 
   const box = $("#q-opts");
   box.innerHTML = "";
+  const order = optionOrders[cur] || item.o.map((_, i) => i);
   const picked = answers[cur];
-  item.o.forEach(([text, pole], i) => {
+  order.forEach((oi, i) => {
+    const [text, pole] = item.o[oi];
+    const selected = picked === pole && pickedIndex[cur] === i;
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "opt" + (picked === pole && pickedIndex[cur] === i ? " sel" : "");
+    b.className = "opt" + (selected ? " sel" : "");
+    b.setAttribute("aria-pressed", selected ? "true" : "false");
     b.innerHTML = '<span class="dot"><span>' + "ABCD"[i] + '</span></span><span>' + text + '</span>';
     b.style.animation = "qIn .35s " + (i * 55) + "ms cubic-bezier(.22,.61,.36,1) both";
     b.addEventListener("click", () => pick(i, pole));
@@ -451,13 +488,14 @@ function renderQ(){
   card.classList.add("anim");
 }
 
-const pickedIndex = new Array(TOTAL).fill(-1);
-
 function pick(i, pole){
   if (locking) return;
   const opts = [...document.querySelectorAll(".opt")];
-  opts.forEach(el => el.classList.remove("sel"));
-  opts[i].classList.add("sel");
+  opts.forEach((el, idx) => {
+    const on = idx === i;
+    el.classList.toggle("sel", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
   answers[cur] = pole;
   pickedIndex[cur] = i;
   locking = true;
@@ -479,7 +517,9 @@ document.addEventListener("keydown", e => {
   const n = parseInt(e.key, 10);
   if (n >= 1 && n <= 4) {
     const item = Q[cur];
-    pick(n - 1, item.o[n - 1][1]);
+    const order = optionOrders[cur] || item.o.map((_, i) => i);
+    const oi = order[n - 1];
+    if (oi !== undefined) pick(n - 1, item.o[oi][1]);
   }
   if (e.key === "Backspace" && cur > 0) { e.preventDefault(); cur--; renderQ(); }
 });
@@ -487,6 +527,7 @@ document.addEventListener("keydown", e => {
 /* ---------- 计分 ---------- */
 function finish(){
   $("#bar").style.width = "100%";
+  if ($("#bar").parentElement) $("#bar").parentElement.setAttribute("aria-valuenow", TOTAL);
   const s = {E:0,I:0,N:0,S:0,F:0,T:0,J:0,P:0};
   answers.forEach(p => { if (p) s[p]++; });
   const type = (s.E > s.I ? "E" : "I") + (s.N > s.S ? "N" : "S")
@@ -504,17 +545,22 @@ function renderResult(type, a, s){
   $("#r-type").textContent = "灵魂档案 No." + String(Object.keys(A).indexOf(type) + 1).padStart(2, "0") + " / 16";
   $("#r-slogan").textContent = a.slogan;
 
-  // 四维能量条
+  // 四维能量条：两端都标出占比，不再只显示占优的一端
   const axesBox = $("#r-axes");
   axesBox.innerHTML = "";
   AXES.forEach(({a:pa,b:pb,name,la,lb}) => {
     const win = s[pa] >= s[pb] ? pa : pb;
-    const pct = Math.round(Math.max(s[pa], s[pb]) / 9 * 100);
+    const total = s[pa] + s[pb] || 1;
+    const paPct = Math.round(s[pa] / total * 100);
+    const pbPct = 100 - paPct;
+    const pct = win === pa ? paPct : pbPct;
     const row = document.createElement("div");
     row.className = "axis";
     row.innerHTML =
       '<div class="row"><span>' + name + '</span><b>' + (win === pa ? la : lb) + ' ' + pct + '%</b></div>' +
-      '<div class="track"><i style="background:' + (win === pa ? "#a8bfa3" : "#d9c3a5") + '"></i></div>';
+      '<div class="track"><i style="background:' + (win === pa ? "#a8bfa3" : "#d9c3a5") + '"></i></div>' +
+      '<div class="ends"><span class="' + (win === pa ? "on" : "") + '">' + pa + ' ' + la + ' ' + paPct + '%</span>' +
+      '<span class="' + (win === pb ? "on" : "") + '">' + pb + ' ' + lb + ' ' + pbPct + '%</span></div>';
     axesBox.appendChild(row);
     const bar = row.querySelector("i");
     void bar.offsetWidth;            // 先落一次 0 宽度，再赋值触发过渡
@@ -555,7 +601,7 @@ function toast(msg){
 }
 
 $("#btn-copy").addEventListener("click", async () => {
-  const text = current.share + "（我测出来是 " + current.n + "）";
+  const text = `我的灵魂小动物是「${current.n} · ${current.t}」——${current.slogan}\n来测测你的灵魂小动物 👉 ${SHARE_URL}`;
   try {
     await navigator.clipboard.writeText(text);
     toast("已复制，去发给朋友吧");
@@ -576,6 +622,7 @@ function restart(){
   answers.fill(null);
   pickedIndex.fill(-1);
   cur = 0;
+  buildOptionOrders();
   $("#bar").style.width = "2.7%";
   renderQ();
   show("quiz");
